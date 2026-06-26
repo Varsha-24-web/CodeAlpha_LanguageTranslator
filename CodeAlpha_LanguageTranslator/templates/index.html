@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translator</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            width:500px;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        h2{
+            color:#2c3e50;
+        }
+
+        textarea{
+            width:100%;
+            height:120px;
+            padding:10px;
+            font-size:16px;
+            margin-bottom:20px;
+        }
+
+        select{
+            width:45%;
+            padding:10px;
+            margin:10px;
+            font-size:16px;
+        }
+
+        button{
+            background:#007BFF;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            font-size:18px;
+            cursor:pointer;
+            border-radius:5px;
+            margin-top:20px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .result{
+            margin-top:25px;
+            background:#eafaf1;
+            padding:15px;
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🌍 Language Translation Tool</h2>
+
+<form method="POST">
+
+<textarea
+name="text"
+placeholder="Enter text here..."
+required></textarea>
+
+<br>
+
+<select name="source">
+
+{% for lang in languages %}
+
+<option>{{lang}}</option>
+
+{% endfor %}
+
+</select>
+
+<select name="target">
+
+{% for lang in languages %}
+
+<option>{{lang}}</option>
+
+{% endfor %}
+
+</select>
+
+<br>
+
+<button type="submit">
+Translate
+</button>
+
+</form>
+
+{% if translated_text %}
+
+<div class="result">
+
+<h3>Translated Text</h3>
+
+<p>{{translated_text}}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
